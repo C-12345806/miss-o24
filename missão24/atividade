@@ -1,0 +1,36 @@
+def analisar_senha(senha):
+    p = 0
+    falhas = []
+    esp = "!@#$%&*"
+
+    if len(senha) >= 8: p += 1
+    else: falhas.append("Pelo menos 8 caracteres")
+
+    if any(c.isdigit() for c in senha): p += 1
+    else: falhas.append("Falta número")
+
+    if any(c.isupper() for c in senha) and any(c.islower() for c in senha): p += 1
+    else: falhas.append("Falta maiúscula e minúscula")
+
+    if any(c in esp for c in senha): p += 1
+    else: falhas.append("Falta caractere especial")
+
+    if "123" in senha:
+        return "Inválida", ["Não pode ter 123"]
+
+    if " " not in senha: p += 1
+    else: falhas.append("Não pode ter espaço")
+
+    if p >= 4: r = "Forte"
+    elif p == 3: r = "Média"
+    else: r = "Fraca"
+
+    return r, falhas
+
+
+senha = input("Digite a senha: ")
+r, falhas = analisar_senha(senha)
+
+print("Classificação:", r)
+for f in falhas:
+    print("-", f)
